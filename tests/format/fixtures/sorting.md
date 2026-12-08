@@ -115,3 +115,43 @@ z_field: value1
 
 Content.
 .
+
+YAML front matter with sort moving a block scalar to the end
+{"sort_front_matter": true}
+.
+---
+z_key: |
+  literal text
+a_key: first
+---
+
+Content.
+.
+---
+a_key: first
+z_key: |
+  literal text
+---
+
+Content.
+.
+
+YAML front matter with sort moving a block scalar to the end (idempotency)
+{"sort_front_matter": true}
+.
+---
+a_key: first
+z_key: |
+  literal text
+---
+
+Content.
+.
+---
+a_key: first
+z_key: |
+  literal text
+---
+
+Content.
+.

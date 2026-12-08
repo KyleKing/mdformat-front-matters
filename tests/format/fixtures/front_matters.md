@@ -799,6 +799,41 @@ literal: |-
 # Content
 .
 
+YAML block scalars as the last value keep their trailing newline
+.
+---
+title: Post
+description: |
+  Line one
+  Line two
+summary: >
+  Folded text
+tags:
+  - |
+    literal item
+script: >
+  Folded last
+---
+
+# Content
+.
+---
+title: Post
+description: |
+  Line one
+  Line two
+summary: >
+  Folded text
+tags:
+  - |
+    literal item
+script: >
+  Folded last
+---
+
+# Content
+.
+
 
 YAML front matter key sorting
 .
