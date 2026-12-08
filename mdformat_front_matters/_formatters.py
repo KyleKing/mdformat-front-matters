@@ -359,8 +359,12 @@ def format_yaml(
             loader_yaml = YAML()
             if normalize_mode in {"none", "1.2"}:
                 loader_yaml.preserve_quotes = True
+            # The parsed front matter content has no trailing newline, but the YAML
+            # sits between delimiter lines, so a block scalar ending the front
+            # matter (``key: |``) owns that final line break. Without it,
+            # ruamel.yaml loads the value without its newline and dumps ``|-``
             return _format_with_handler(
-                content,
+                content if content.endswith("\n") else f"{content}\n",
                 _RoundTripYAMLHandler(),
                 loader_yaml.load,
                 sort_keys=sort_keys,
